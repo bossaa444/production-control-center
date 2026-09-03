@@ -1,5 +1,6 @@
 # Production Control center
 - WEBAPP DEMO : ON GOING
+
 ## 1. System Overview
 
 This system supports production planning, monitoring, target management, work-in-progress tracking, reporting, and automatic progress notifications.
@@ -43,6 +44,31 @@ The system consists of five main areas:
 5. **Database and local storage** provide production data, target data, configuration, logs, and snapshots.
 
 The reporting and administration interfaces are used by people. The scheduled processing service runs automatically. All areas use shared business rules for courses, workstations, targets, production dates, and quantities.
+
+### Workflow Diagram
+
+```mermaid
+flowchart TD
+	User[User] --> Portal[Web Portal]
+	Admin[Administrator] --> Management[Target Management]
+	Management --> Targets[(Target Data)]
+	Portal --> Reports[Reports and Dashboards]
+	Reports --> Database[(Production Database)]
+
+	Scheduler[Scheduler] --> Processing[Progress Processing]
+	Processing --> Targets
+	Processing --> Database
+	Database --> Output[Production Output]
+	Database --> WIP[Work-in-Progress]
+	Output --> Calculation[Achievement Calculation]
+	Targets --> Calculation
+	WIP --> Message[Progress Message]
+	Calculation --> Message
+	Message --> Notification[Notification Service]
+	Notification --> User
+```
+
+The diagram shows the two main paths: users view operational information through the web portal, while the scheduled process collects data, calculates achievement, and sends progress notifications.
 
 ## 4. Application Workflow
 
@@ -181,3 +207,4 @@ Tests that send real messages or connect to a real database should be run only i
 - Passwords should be stored using a password-specific hashing method.
 - Logs should be monitored for database failures, missing targets, empty data, delayed jobs, and failed notifications.
 - The scheduled process should be monitored because its cumulative daily state is rebuilt after a restart.
+
